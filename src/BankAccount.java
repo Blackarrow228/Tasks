@@ -1,12 +1,12 @@
 import java.math.BigDecimal;
+import java.util.concurrent.atomic.AtomicLong;
 
 public class BankAccount {
 
-    private final Long id;
+    private final AtomicLong id;
     private BigDecimal balance;
-    private final Object lock = new Object();
 
-    public BankAccount(Long id, BigDecimal balance) {
+    public BankAccount(AtomicLong id, BigDecimal balance) {
         this.id = id;
         this.balance = balance;
     }
@@ -17,24 +17,18 @@ public class BankAccount {
         }
     }
 
-    public synchronized boolean withdraw(BigDecimal amount) {
+    public synchronized void withdraw(BigDecimal amount) {
         if (amount.compareTo(BigDecimal.ZERO) > 0 &&
                 balance.compareTo(amount) >= 0) {
             balance = balance.subtract(amount);
-            return true;
         }
-        return false;
     }
 
     public synchronized BigDecimal getBalance() {
         return balance;
     }
 
-    public Long getId() {
+    public AtomicLong getId() {
         return id;
-    }
-
-    public Object getLock() {
-        return lock;
     }
 }
