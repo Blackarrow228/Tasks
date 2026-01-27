@@ -25,5 +25,10 @@ public class ComplexTask implements Runnable {
 
     private synchronized void execute() {
         System.out.println("внутри вызванной задачи execute");
+        try {
+            Thread.sleep(50);
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
     }
 }
